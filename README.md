@@ -56,8 +56,10 @@ git show --stat HEAD -- .agent-sessions/
 
 如何验证结果：一般会在提交前让他帮我测试一遍，以及提交后CI的反馈也是验证结果的一个途径。
 
-开发过程/解题思路：
 Q1：做题顺序：cli.cpp > trace.cpp > domain.cpp > policy.cpp > scheduler.cpp
+Q2：做题顺序：simulator_node.cpp > dispatcher_node.cpp
+Q3提醒我们解题时需要注意的地方
+Q4见DESIGN.md
 
 会话归档位置与复核方式：
 归档工具为 Agent Session Commit 0.1.5，.pre-commit-config.yaml 保持模板原样未修改。
