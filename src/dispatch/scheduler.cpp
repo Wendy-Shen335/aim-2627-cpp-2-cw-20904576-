@@ -1,5 +1,7 @@
 #include "dispatch/scheduler.hpp"
 
+#include "app/cli.hpp"
+
 #include <stdexcept>
 
 namespace dispatch {
@@ -19,7 +21,8 @@ DispatchDecision Scheduler::submit(const warehouse::Order& order) {
     ans.order_id = order.id;
     ans.station_id = "";
     ans.reason = "";
-    if (order.id.empty() || order.quantity <= 0) {
+    if (!app::valid_order_id(order.id) || order.quantity <= 0) {
+        ans.reason = "invalid order id or quantity";
         return ans;
     }
     std::vector<warehouse::PickStation> candidates = inventory_.available_for(order);

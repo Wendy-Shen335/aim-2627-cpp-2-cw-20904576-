@@ -56,7 +56,10 @@ std::vector<PickStation> Inventory::available_for(const Order& order) const {
 }
 
 bool Inventory::reserve(const Order& order, const std::string& station_id) {
-    //原子派单
+    //原子派单：先做全部合法性校验，再改状态
+    if (invalid_id(order.id) || order.quantity <= 0) {
+        return false;
+    }
     auto it = stations_.find(station_id);
     if (it == stations_.end()){
         return false;
