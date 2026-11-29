@@ -6,12 +6,42 @@
 
 namespace app {
 namespace {
-
+    //判断一个字符是不是空白（空格/tab/回车/换行）
+    bool is_blank(char a){
+        return a == ' ' || a == '\t' || a == '\r' || a == '\n';
+    }
+    //去掉首尾空白
+    std::string move_blank(const std::string& str){
+        int left = 0;
+        int right = (int)str.size() - 1;
+        while (left <= right && is_blank(str[left]) ){
+            left++;
+        }
+        while(right >= left && is_blank(str[right])){
+            right--;
+        }
+        std::string out;
+        for(int i = left;i < right;i++){
+            out += str[i];
+        }
+        return out;
+    }
+    //判断ID是否合法
+    bool id_is_valid(const std::string& str){
+        if (str.empty()){ 
+            return false;
+        } else if (is_blank(str.front())) {
+            return false;
+        }else if (is_blank(str.back())) {
+            return false;
+        }else {
+        return true;
+        }
+    }
 }  // namespace
 
 std::string normalize_sku(const std::string& sku) {
-    (void)sku;
-    throw std::runtime_error("TODO: implement normalize_sku");
+
 }
 
 bool valid_station_id(const std::string& station_id) {
