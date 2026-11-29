@@ -21,7 +21,7 @@ namespace {
             right--;
         }
         std::string out;
-        for(int i = left;i < right;i++){
+        for(int i = left;i <= right;i++){
             out += str[i];
         }
         return out;
@@ -41,17 +41,21 @@ namespace {
 }  // namespace
 
 std::string normalize_sku(const std::string& sku) {
-
+    std::string s = move_blank(sku);
+    for (int i = 0;i < (int)s.size();i++){
+        if (s[i] >= 'a' && s[i] <= 'z'){
+            s[i] = s[i] - 'a' + 'A';
+        }
+    } 
+    return s;
 }
 
 bool valid_station_id(const std::string& station_id) {
-    (void)station_id;
-    throw std::runtime_error("TODO: implement valid_station_id");
+    return id_is_valid(station_id);
 }
 
 bool valid_order_id(const std::string& order_id) {
-    (void)order_id;
-    throw std::runtime_error("TODO: implement valid_order_id");
+    return id_is_valid(order_id);
 }
 
 int run() {
